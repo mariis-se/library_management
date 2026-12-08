@@ -1,0 +1,6 @@
+from app.repository.base_repository import BaseRepository
+from app.repository.student_repository import StudentRepository
+from app.repository.teacher_repository import TeacherRepository
+from app.repository.group_repository import GroupRepository
+from app.repository.subscription_repository import SubscriptionRepository
+from app.repository.lesson_repository import LessonRepository
