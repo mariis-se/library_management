@@ -39,7 +39,7 @@ class SubscriptionServiceImpl(SubscriptionService):
                 subscription.student_id
             )
 
-            if student is None:
+            if student is None or student.role != "STUDENT":
                 raise ValueError("Ученик не найден")
 
             if subscription.price < 0:

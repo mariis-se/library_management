@@ -27,3 +27,9 @@ from app.dto.lesson_dto import (
     CreateLessonDTO,
     UpdateLessonDTO
 )
+
+from app.dto.auth_dto import (
+    RegisterDTO,
+    TokenDTO,
+    UserDTO
+)

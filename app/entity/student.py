@@ -16,6 +16,13 @@ class Student(Base):
     english_level = Column(String(10), nullable=False)
     created_at = Column(DateTime, default=datetime.now)
 
+    role = Column(
+        String(20),
+        nullable=False,
+        default="STUDENT",
+        server_default="STUDENT"
+    )
+
     group_id = Column(Integer, ForeignKey("groups.id"))
 
     group = relationship("Group", back_populates="students")

@@ -13,19 +13,41 @@ class StudentServiceImpl(StudentService):
         self.group_repository = GroupRepository(db)
 
     def find_all(self) -> list[Student]:
-        return self.student_repository.find_all()
+        return [
+            student
+            for student in self.student_repository.find_all()
+            if student.role == "STUDENT"
+        ]
 
     def find_by_id(self, student_id: int) -> Student | None:
-        return self.student_repository.find_by_id(student_id)
+        student = self.student_repository.find_by_id(student_id)
+
+        if student is None or student.role != "STUDENT":
+            return None
+
+        return student
 
     def find_by_email(self, email: str) -> Student | None:
-        return self.student_repository.find_by_email(email)
+        student = self.student_repository.find_by_email(email)
+
+        if student is None or student.role != "STUDENT":
+            return None
+
+        return student
 
     def find_by_group_id(self, group_id: int) -> list[Student]:
-        return self.student_repository.find_by_group_id(group_id)
+        return [
+            student
+            for student in self.student_repository.find_by_group_id(group_id)
+            if student.role == "STUDENT"
+        ]
 
     def find_by_name(self, name: str) -> list[Student]:
-        return self.student_repository.find_by_name(name)
+        return [
+            student
+            for student in self.student_repository.find_by_name(name)
+            if student.role == "STUDENT"
+        ]
 
     def save(self, student: Student) -> Student:
         try:
