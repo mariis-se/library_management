@@ -37,7 +37,7 @@ with SessionLocal() as db:
     print("\n2. ПОИСК ПО EMAIL")
 
     student = student_service.find_by_email(
-        "maria@school.example"
+        "maria@example.com"
     )
 
     if student:
